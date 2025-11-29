@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>National Election Command Center</title>
+
+    <!-- Chart.js for Visuals -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts: Google Fonts for various Indian scripts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Devanagari&family=Noto+Sans+Telugu&family=Noto+Sans+Tamil&family=Noto+Sans+Kannada&family=Noto+Sans+Bengali&family=Noto+Sans+Gujarati&family=Noto+Sans+Gurmukhi&family=Noto+Sans+Malayalam&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a class="brand" onclick="goHome()">
+                <i class="fa-solid fa-square-poll-vertical brand-icon"></i>
+                <div class="brand-text">
+                    <span class="brand-title" data-i18n="appTitle">ELECTION MONITOR</span>
+                    <span class="brand-subtitle" data-i18n="appSubtitle">COMMAND CENTER</span>
+                </div>
+            </a>
+            <button class="home-btn active" onclick="goHome()" id="navHomeBtn">
+                <i class="fa-solid fa-house"></i> <span data-i18n="home">Home</span>
+            </button>
+        </div>
+
+        <div class="controls">
+            <div class="toggle-group">
+                <i class="fa-solid fa-language"></i>
+                <select class="pro-select" id="langSelector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="gu">ગુજરાતી (Gujarati)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                    <option value="ml">മലയാളം (Malayalam)</option>
+                    <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                    <option value="ur">اردو (Urdu)</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section class="hero-section" id="home-section">
+        <div class="hero-bg-map"></div>
+        <span class="status-pill"><span
+                style="display:inline-block; width:8px; height:8px; background:var(--success); border-radius:50%; margin-right:5px;"></span>
+            SYSTEM ONLINE</span>
+        <h1 class="hero-title" data-i18n="welcome">Empowering Democracy<br>Through Transparency</h1>
+        <p class="hero-desc" data-i18n="heroDesc">A real-time, pan-India monitoring system empowering citizens and
+            observers to ensure free and fair elections. Select your role to begin.</p>
+
+        <!-- Role Cards -->
+        <div class="role-grid">
+            <div class="role-card" onclick="selectRole('analyst')">
+                <i class="fa-solid fa-chart-line role-icon"></i>
+                <div class="role-name" data-i18n="roleAnalyst">Data Analyst</div>
+                <div class="role-desc" data-i18n="descAnalyst">Visualize national trends & hotspots</div>
+            </div>
+            <div class="role-card" onclick="selectRole('admin')">
+                <i class="fa-solid fa-shield-halved role-icon"></i>
+                <div class="role-name" data-i18n="roleAdmin">System Admin</div>
+                <div class="role-desc" data-i18n="descAdmin">Monitor alerts & live incident feeds</div>
+            </div>
+            <div class="role-card" onclick="selectRole('citizen')">
+                <i class="fa-solid fa-hand-point-up role-icon"></i>
+                <div class="role-name" data-i18n="roleCitizen">Citizen</div>
+                <div class="role-desc" data-i18n="descCitizen">Report an incident in your area</div>
+            </div>
+            <div class="role-card" onclick="selectRole('observer')">
+                <i class="fa-solid fa-user-check role-icon"></i>
+                <div class="role-name" data-i18n="roleObserver">Observer</div>
+                <div class="role-desc" data-i18n="descObserver">Log official verification data</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <main id="dashboard-section">
+        <!-- Dynamic Content injected here -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 National Election Monitoring System | Inspiring Upcoming Voters</p>
+        <p style="margin-top:5px; opacity:0.6;">Data Source: <a href="https://eci.gov.in/" target="_blank">Election
+                Commission of India</a></p>
+    </footer>
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
